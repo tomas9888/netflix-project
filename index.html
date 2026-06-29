@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix projekt</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header" id="top">
+      <a class="logo" href="#home" data-view="home" aria-label="Netflix úvod">NETFLIX</a>
+      <button class="btn btn-small" type="button" data-view="register">Registrace</button>
+    </header>
+
+    <main>
+      <!-- Úvodní sekce -->
+      <section class="hero view home-view is-active" id="home" data-page="home">
+        <div class="hero-overlay">
+          <div class="hero-content">
+            <h1>Neomezené sledování<br />filmů, TV pořadů a<br />dalšího obsahu</h1>
+            <p class="price">Už od 239 Kč. Zrušte kdykoli.</p>
+            <p class="lead">Jste připraveni se dívat? Pro vytvoření nebo obnovení členství zadejte e-mail.</p>
+
+            <form class="email-form" id="emailForm">
+              <input id="heroEmail" type="email" placeholder="E-mailová adrese" required />
+              <button class="btn" type="submit">Začít</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Druhá sekce na úvodní stránce -->
+      <section class="featured view home-view is-active" id="featured" data-page="home">
+        <div class="poster-row poster-row-static">
+          <button class="poster-button" type="button" data-local="avengers" aria-label="Detail filmu Avengers Infinity War">
+            <img src="assets/images/avengers.jpg" alt="Avengers Infinity War" />
+          </button>
+
+          <button class="poster-button" type="button" data-local="bugs" aria-label="Detail filmu A Bug's Life">
+            <img src="assets/images/bugs-life.jpeg" alt="A Bug's Life" />
+          </button>
+
+          <button class="poster-button" type="button" data-local="batman" aria-label="Detail filmu The Dark Knight">
+            <img src="assets/images/batman.webp" alt="The Dark Knight" />
+          </button>
+        </div>
+
+        <button class="btn movies-link" type="button" data-view="movies">Najít další filmy</button>
+      </section>
+
+      <!-- Stránka s filmy z API -->
+      <section class="movies-page view" id="movies" data-page="movies">
+        <div class="movies-controls">
+          <button class="btn" type="button" data-view="home">Úvodní strana</button>
+
+          <select id="movieSelect" aria-label="Vyber hledané slovo">
+            <option value="girl">Girl</option>
+            <option value="dark">Dark</option>
+            <option value="flash">Flash</option>
+            <option value="lost">Lost</option>
+            <option value="marvel">Marvel</option>
+            <option value="coco">Coco</option>
+          </select>
+        </div>
+
+        <p class="status" id="status">Načítám filmy...</p>
+        <div class="api-grid" id="moviesGrid"></div>
+
+        <div class="center">
+          <button class="btn load-more" type="button" id="loadMoreBtn">Najít další filmy</button>
+        </div>
+      </section>
+
+      <!-- Registrace -->
+      <section class="register-page view" id="register" data-page="register">
+        <form class="register-form" id="registerForm" novalidate>
+          <input type="text" name="firstName" placeholder="Křestní jméno" required />
+          <input type="text" name="lastName" placeholder="Příjmení" required />
+          <input type="email" name="email" id="registerEmail" placeholder="Přihlašovací email" required />
+          <input type="password" name="password" id="password" placeholder="Vaše heslo" required minlength="5" />
+          <input type="password" name="passwordAgain" id="passwordAgain" placeholder="Heslo znovu" required minlength="5" />
+          <button class="btn submit-btn" type="submit">Odeslat</button>
+          <p class="form-message" id="formMessage"></p>
+        </form>
+      </section>
+
+      <!-- Detail filmu -->
+      <section class="detail view" id="detail" data-page="detail">
+        <div class="detail-actions">
+          <button class="btn back-btn" type="button" id="backToMovies">Zpět na filmy</button>
+          <button class="btn" type="button" data-view="home">Úvodní strana</button>
+        </div>
+        <article class="detail-card" id="detailCard"></article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <a href="#">Často kladené dotazy</a>
+          <a href="#">Vztahy s investory</a>
+          <a href="#">Jak se dívat</a>
+          <a href="#">Podnikové informace</a>
+          <a href="#">Právní oznámení</a>
+        </div>
+
+        <div>
+          <a href="#">Centrum zákaznické podpory</a>
+          <a href="#">Kariéra</a>
+          <a href="#">Podmínky používání</a>
+          <a href="#">Kontaktujte nás</a>
+          <a href="#">Uvádí jedině Netflixi</a>
+        </div>
+
+        <div>
+          <a href="#">Účet</a>
+          <a href="#">Uplatněte dárkové poukazy</a>
+          <a href="#">Soukromí</a>
+          <a href="#">Test rychlosti</a>
+          <a href="#">Reklamy</a>
+        </div>
+
+        <div>
+          <a href="#">Pro média</a>
+          <a href="#">Koupit dárkové poukazy</a>
+          <a href="#">Nastavení souborů cookie</a>
+          <a href="#">Právní záruka</a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="Zpět nahoru">
+      <img src="assets/icons/circle-up-regular-full.svg" alt="" />
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
